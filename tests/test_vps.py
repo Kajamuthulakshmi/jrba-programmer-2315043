@@ -37,3 +37,10 @@ def test_chargeable_weight_picks_higher():
 def test_parse_amount_handles_commas_and_spaces():
     assert billing.parse_amount("Rs 1,250") == 1250
     assert billing.parse_amount(" 980 ") == 980
+
+
+def test_discount_percent_includes_slab_boundaries():
+    assert billing.discount_percent(4999) == 0
+    assert billing.discount_percent(5000) == 5
+    assert billing.discount_percent(19999) == 5
+    assert billing.discount_percent(20000) == 10

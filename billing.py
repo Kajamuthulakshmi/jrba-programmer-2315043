@@ -27,7 +27,7 @@ def parse_amount(text):
 def discount_percent(monthly_amount):
     """10% from Rs 20,000; 5% from Rs 5,000; otherwise 0."""
     for minimum, percent in DISCOUNT_SLABS:
-        if monthly_amount > minimum:
+        if monthly_amount >= minimum:
             return percent
     return 0
 
