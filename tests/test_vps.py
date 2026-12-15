@@ -27,3 +27,8 @@ def test_summary_command(capsys):
 
 
 # ---- my own tests below ----
+
+
+def test_chargeable_weight_picks_higher():
+    assert billing.chargeable_weight(2, 40, 30, 20) == 5
+    assert billing.chargeable_weight(7.2, 10, 10, 10) == 8
