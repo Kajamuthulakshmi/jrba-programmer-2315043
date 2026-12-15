@@ -8,7 +8,7 @@ DISCOUNT_SLABS = [(20000, 10), (5000, 5)]  # (monthly amount from, discount %)
 
 def round_up_kg(weight_kg):
     """Round a weight UP to the next whole kg. The minimum is 1 kg."""
-    kg = int(weight_kg)
+    kg = math.ceil(weight_kg)
     return max(kg, 1)
 
 

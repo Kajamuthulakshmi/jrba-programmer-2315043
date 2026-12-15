@@ -17,6 +17,8 @@ def test_standard_parcel_charge():
 
 def test_round_up_kg_rounds_up():
     assert billing.round_up_kg(2.3) == 3
+    assert billing.round_up_kg(0.2) == 1
+    assert billing.round_up_kg(4) == 4
 
 
 def test_summary_command(capsys):
