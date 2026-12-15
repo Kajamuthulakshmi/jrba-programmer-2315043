@@ -20,7 +20,7 @@ def chargeable_weight(actual_kg, length_cm, width_cm, height_cm):
 
 def parse_amount(text):
     """Turn text such as 'Rs 1,250' or ' 980 ' into the whole number 1250 or 980."""
-    cleaned = text.replace("Rs", "").strip()
+    cleaned = text.replace("Rs", "").replace(",", "").strip()
     return int(cleaned)
 
 
