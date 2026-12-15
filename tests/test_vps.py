@@ -51,3 +51,24 @@ def test_add_line_starts_fresh_list_by_default():
     second = billing.add_line("Parcel VPS1002", 90)
     assert first == [{"description": "Parcel VPS1001", "amount": 100}]
     assert second == [{"description": "Parcel VPS1002", "amount": 90}]
+
+
+def test_invoice_total_includes_first_line():
+    assert billing.invoice_total([{"amount": 3000}, {"amount": 2500}]) == {
+        "subtotal": 5500,
+        "discount": 275,
+        "gst": 940,
+        "total": 6165,
+    }
+    assert billing.invoice_total([{"amount": 4000}]) == {
+        "subtotal": 4000,
+        "discount": 0,
+        "gst": 720,
+        "total": 4720,
+    }
+    assert billing.invoice_total([]) == {
+        "subtotal": 0,
+        "discount": 0,
+        "gst": 0,
+        "total": 0,
+    }
