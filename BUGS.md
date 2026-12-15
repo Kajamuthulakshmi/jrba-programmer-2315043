@@ -1,0 +1,10 @@
+# Billing Module Bug Log (`billing.py`)
+
+| # | Function | What goes wrong | Cause in the code | Fix | How I found it |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `round_up_kg` | `round_up_kg(2.3)` returns `2` instead of `3` | Used `int(weight_kg)`, which truncates decimals down instead of rounding up | Replaced `int(weight_kg)` with `math.ceil(weight_kg)` | Starter test `test_round_up_kg_rounds_up` failed (`assert 2 == 3`) |
+| 2 | `chargeable_weight` | `chargeable_weight(2, 40, 30, 20)` returns `2` instead of `5` (uses smaller weight instead of higher) | Used `min(actual_kg, volumetric)` instead of `max(...)` | Replaced `min(...)` with `max(...)` | Wrote `test_chargeable_weight_picks_higher` expecting `5` and saw it return `2` |
+| 3 | `parse_amount` | `parse_amount("Rs 1,250")` crashes with `ValueError` | Removed `"Rs"` and spaces, but left the thousands comma `,` before calling `int()` | Added `.replace(",", "")` before `.strip()` and `int()` | Wrote `test_parse_amount_handles_commas_and_spaces` and got a `ValueError` traceback on `'1,250'` |
+| 4 | `discount_percent` | `discount_percent(5000)` returns `0` and `discount_percent(20000)` returns `5` | Used strict `>` instead of `>=` when checking `DISCOUNT_SLABS` | Changed `monthly_amount > minimum` to `monthly_amount >= minimum` | Wrote `test_discount_percent_includes_slab_boundaries` and `discount_percent(5000)` returned `0` |
+| 5 | `add_line` | Calling `add_line("Parcel VPS1002", 90)` without `lines` returns the previous call's line too | Used mutable default argument `lines=[]`, so all default calls shared one list | Changed default to `lines=None` and created `lines = []` inside the function when `None` | Wrote `test_add_line_starts_fresh_list_by_default` and saw `first` mutated to contain both lines |
+| 6 | `invoice_total` | First invoice line (`lines[0]`) is ignored in `subtotal`, `discount`, `gst`, and `total` | Loop ran `for i in range(1, len(lines)):`, skipping index `0` | Changed loop start from `1` to `0` (`range(0, len(lines))`) | Wrote `test_invoice_total_includes_first_line` expecting `subtotal == 5500` and observed `2500` |
