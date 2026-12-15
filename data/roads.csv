@@ -1,0 +1,16 @@
+from,to,km
+Tiruchirappalli,Thanjavur,58
+Tiruchirappalli,Karur,80
+Tiruchirappalli,Pudukkottai,55
+Tiruchirappalli,Perambalur,60
+Tiruchirappalli,Dindigul,100
+Tiruchirappalli,Namakkal,85
+Thanjavur,Kumbakonam,40
+Thanjavur,Pudukkottai,60
+Perambalur,Ariyalur,35
+Ariyalur,Kumbakonam,60
+Karur,Namakkal,45
+Karur,Dindigul,75
+Dindigul,Madurai,65
+Pudukkottai,Madurai,120
+Ramanathapuram,Rameswaram,55

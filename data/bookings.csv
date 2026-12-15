@@ -1,0 +1,20 @@
+parcel_id,sender,destination,weight_kg,service
+VPS1001,Sri Ganesh Stores,Madurai,2.5,standard
+VPS1002,Kaveri Textiles,Thanjavur,0.8,Express
+VPS1003, Arul Pharma ,Karur,12,fragile
+VPS1004,Meenakshi Sweets,Dindigul,,standard
+VPS1005,Kaveri Textiles,Kumbakonam,4.2,standard
+
+VPS1006,Thendral Books,Pudukkottai,1,EXPRESS
+VPS1002,Kaveri Textiles,Thanjavur,0.8,express
+VPS1007,Sri Ganesh Stores,Namakkal,35,standard
+VPS1008,Lakshmi Electricals,Perambalur,6.75,fragile
+VPS1009,Arul Pharma,Ariyalur,3,overnight
+VP1010,Arul Pharma,Ariyalur,3,standard
+VPS1011,Meenakshi Sweets,Madurai, 9.1 ,express
+VPS1012,Kongu Motors,Karur,18.4,standard
+VPS1013,Thendral Books,Tiruchirappalli,0.4,standard
+VPS1014,Lakshmi Electricals,Thanjavur,2,fragile
+VPS1015,Kongu Motors,Rameswaram,-2,standard
+VPS1016,Sri Ganesh Stores,Kumbakonam,5,express
+VPS1017,Kaveri Textiles,Madurai

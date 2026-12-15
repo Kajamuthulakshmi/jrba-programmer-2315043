@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+out/
+*.pyc
+.pytest_cache/
+JRBA_Section2_Software_Programmer.pdf
